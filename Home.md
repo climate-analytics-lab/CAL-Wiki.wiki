@@ -2,10 +2,10 @@ Welcome to the CAL wiki! This page serves as a shared, and living knowledge base
 
 The site has four main sections, but please feel free to add more as needed.
  
-# [Research](https://github.com/Rose-STL-Lab/Lab-Wiki/wiki/Research)
+# [Research](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Research)
 
-# [Advice](https://github.com/Rose-STL-Lab/Lab-Wiki/wiki/Advice) 
+# [Advice](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Advice) 
 
-# [Servers](https://github.com/Rose-STL-Lab/Lab-Wiki/wiki/Servers)
+# [Servers](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Servers)
 
-# [Administration](https://github.com/Rose-STL-Lab/Lab-Wiki/wiki/Administration)
+# [Administration](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Administration)
