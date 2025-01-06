@@ -20,7 +20,7 @@ There are many conferences in Climate, machine learning and the intersection whi
 
 Attending and presenting at conferences is part of research and encouraged, but please speak to Duncan in plenty of time to be able to plan resources.
 
-Templates:
+### Presentation templates:
  - Light theme talk [presentation](https://docs.google.com/presentation/d/1u1ObBHh4DhaY8R33tbgXssN1nw418Jqn/edit?usp=sharing&ouid=108170813742911551187&rtpof=true&sd=true)
  - Dark theme talk [presentation](https://docs.google.com/presentation/d/19jXlNWMmVEhMi718OGyoet0AZErq-jo0/edit?usp=sharing&ouid=108170813742911551187&rtpof=true&sd=true)
  - Blue theme [Poster](https://docs.google.com/presentation/d/1GynH2GjirqjNHgBe5JQX5L_TolpJ5exl/edit?usp=sharing&ouid=108170813742911551187&rtpof=true&sd=true) (portrait)
