@@ -1,7 +1,7 @@
 # Climate
 ***
 
-* **Conference: [American Geophysical Union (AGU)**](https://www.agu.org/annual-meeting)
+* Conference: [American Geophysical Union (AGU)](https://www.agu.org/annual-meeting)
 * Topic: Everything…
 * Date: December each year
 * Location: Washington, San Francisco and New Orleans (rotating)
