@@ -34,7 +34,7 @@ Port: 31849
 
 e.g.: 
 
-`ssh \-p 31849 \<username\>@ds-serv8.ucsd.edu`
+`ssh -p 31849 <username>@ds-serv8.ucsd.edu`
 
 
 ## **Nautilus shared computing cluster**
@@ -56,19 +56,16 @@ Namespace: climate-analytics
 
 ### **Login to machine using port forwarding**
 
-You choose the port \# – just make sure it’s the same throughout. The port number should be larger than 1024 and smaller than 64000, otherwise you’ll get errors.
+You choose the port number – just make sure it’s the same throughout. The port number should be larger than 1024 and smaller than 64000, otherwise you’ll get errors.
 
-\- if using on more than one machine (cosmogramma and SDSC) make sure the port \# is unique\!
+ - if using on more than one machine (cosmogramma and SDSC) make sure the port number is unique!
 
-`ssh \<username\>@\<server\> \-XY \-A \-L \<port\>:localhost:\<port\>`
+`ssh <username>@<server> -XY -A -L <port>:localhost:<port>`
 
 If necessary, you can tunnel through a login machine to get access:
 
-`‘ssh \-A \-XY username@jasmin-login1.ceda.ac.uk \-L \<port\>:localhost:\<port\> \-t ' ssh \<username\>@\<analysis\_server\>.ceda.ac.uk \-XY \-L \<port\>:localhost:\<port\>’ ‘`
+`‘ssh -A -XY username@jasmin-login1.ceda.ac.uk -L <port>:localhost:<port> -t ' ssh <username>@<analysis_server>.ceda.ac.uk -XY -L <port>:localhost:<port>’ ‘`
 
-NB if you want to add the above to a .bashrc alias you need to escape the second set of ‘ like:
-
-`alias XXX=’ssh \-A \-XY username@jasmin-login1.ceda.ac.uk \-L \<port\>:localhost:\<port\> \-t ‘\\’’ ssh \<username\>@\<analysis\_server\>.ceda.ac.uk \-XY \-L \<port\>:localhost:\<port\>’\\’’’`
 
 ### **Install the necessary conda packages**
 
@@ -88,9 +85,9 @@ Then use  ‘conda install’ to install the modules/packages that you need, e.g
 * Jupyterlab  
 * nb\_conda\_kernels
 
-`conda install \-c conda-forge xarray netcdf4 jupyterlab ipykernel nb\_conda\_kernels`
+`conda install -c conda-forge xarray netcdf4 jupyterlab ipykernel nb_conda_kernels`
 
-`conda create \-n \<env\_name\> \-c conda-forge …`
+`conda create -n <env_name> -c conda-forge …`
 
 ### **Run Jupyterlab**
 
@@ -100,7 +97,7 @@ Set password for jupyter with:
 
  Run Jupyterlab:
 
-`jupyter lab \--no-browser \--port=xxxxx`
+`jupyter lab --no-browser --port=xxxxx`
 
 Just copy and paste the http link the terminal gives you or .. 
 
@@ -118,7 +115,7 @@ In the terminal, if you type screen it will open a new ‘tab’ that stays open
 
 If you then type (in the screen):
 
-`jupyter notebook \--no-browser \--port=xxxx`
+`jupyter notebook --no-browser --port=xxxx`
 
 It will keep the notebook open when you log off.
 
@@ -130,7 +127,7 @@ Useful screen things:
 
 #### **Install conda packages to the environments from within a notebook:**
 
-` \! conda install \-c conda-forge \--yes …`
+` ! conda install -c conda-forge --yes …`
 
 #### **Set width of cells to the entire browser window:**
 
