@@ -3,6 +3,8 @@
  - ACP Journal [templates](https://www.atmospheric-chemistry-and-physics.net/submission.html#templates)
  - AGU [Word](https://www.agu.org/-/media/files/publications/agu_manuscript_word_mar_23.docx) and [Latex](https://www.overleaf.com/gallery/tagged/agu-official) templates.
 
+While not quite as relevant for climate papers, [this](https://docs.google.com/document/d/16R1E2ExKUCP5SlXWHr-KzbVDx9DBUclra-EbU8IB-iE/edit?tab=t.0#heading=h.16t67gkeu9dx) guide to writing an ML paper has some useful advice.
+
 ## Writing tips / resources
 
 Use the campus resources, e.g.:
