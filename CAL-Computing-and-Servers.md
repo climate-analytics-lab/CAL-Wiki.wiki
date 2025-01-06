@@ -37,11 +37,13 @@ e.g.:
 `ssh -p 31849 <username>@ds-serv8.ucsd.edu`
 
 
-## **Nautilus shared computing cluster**
+## **Nautilus shared computing cluster** [preferred for ML jobs]
 
 [https://portal.nrp-nautilus.io/](https://portal.nrp-nautilus.io/)
 
 Namespace: climate-analytics
+
+See UCSD Nautilus guide. 
 
 **WARNING**, do not use ‘sleep’ in your pods to keep them alive \- you will be banned (permanently)\! Use existing JupyterHub services for running Jupyter.
 
