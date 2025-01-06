@@ -6,6 +6,6 @@ The site has four main sections, but please feel free to add more as needed.
 
 # [Advice](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Advice) 
 
-# [Servers](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Servers)
+# [Computing-and-Servers](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/CAL-Computing-and-Servers)
 
 # [Administration](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Administration)
