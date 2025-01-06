@@ -1,7 +1,7 @@
 ## Templates:
 
  - ACP Journal [templates](https://www.atmospheric-chemistry-and-physics.net/submission.html#templates)
- - AGU [Word](https://www.agu.org/-media/files/publications/agu_manuscript_word_mar_23.docx) and [Latex](https://www.overleaf.com/gallery/tagged/agu-official) templates.
+ - AGU [Word](https://www.agu.org/-/media/files/publications/agu_manuscript_word_mar_23.docx) and [Latex](https://www.overleaf.com/gallery/tagged/agu-official) templates.
 
 ## Writing tips / resources
 
