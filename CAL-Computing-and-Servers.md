@@ -43,7 +43,7 @@ e.g.:
 
 Namespace: climate-analytics
 
-See UCSD Nautilus guide. 
+See [UCSD Nautilus guide](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Guide-to-UCSD-Nautilus). 
 
 **WARNING**, do not use ‘sleep’ in your pods to keep them alive \- you will be banned (permanently)\! Use existing JupyterHub services for running Jupyter.
 
