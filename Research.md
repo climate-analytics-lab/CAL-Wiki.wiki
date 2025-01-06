@@ -14,7 +14,7 @@ Useful advice on the main structure of a paper (Abstract, Introduction and Concl
 
 ## Conferences
 
-There are many conferences in Climate, machine learning and the intesection which are broadly collected here.
+There are many conferences in Climate, machine learning and the intersection which are broadly collected [here](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Climate-and-ML-Conferences). Feel free to add / amend to keep it current.
 
 Attending and presenting at conferences is part of research and encouraged, but please speak to Duncan in plenty of time to be able to plan resources.
 
