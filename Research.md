@@ -12,14 +12,11 @@ Use the campus resources, e.g.:
 
 Useful advice on the main structure of a paper (Abstract, Introduction and Conclusions): https://www.atmospheric-chemistry-and-physics.net/policies/guidelines_for_authors.html
 
-## ChatGPT
-While you should not just use LLMs to write sections / paragraphs verbatim, this can be a useful tool for refining and improving the clarity of your writing. 
-Be clear what the journal policies on using LLMs is before you use them though!
+## Conferences
 
-Tips:
- - Be sure to prompt the model with e.g. “You’re a phd student writing an academic paper about…”
- - Provide a first draft of the text and ask for refinement. Ask for multiple options which you can choose from.
- - Do not trust any factual statements you yourself haven’t provided. Do not trust any citations. While good at constructing convincing arguments, hard facts are often hallucinated. 
+There are many conferences in Climate, machine learning and the intesection which are broadly collected here.
+
+Attending and presenting at conferences is part of research and encouraged, but please speak to Duncan in plenty of time to be able to plan resources.
 
 ## Co-authorship
 
@@ -45,3 +42,12 @@ As much as possible, take notes during meetings with group and send follow up em
 For large collaborations, try to ask specific requests and give a timeline (even if hypothetical) to clarify involvement and potential collaborations/co-authorship.
 
 Make sure that not just senior people are included in papers and collaborations but also junior people. If the senior person has not contributed, we should not feel obliged to include them.
+
+## ChatGPT
+While you should not just use LLMs to write sections / paragraphs verbatim, this can be a useful tool for refining and improving the clarity of your writing. 
+Be clear what the journal policies on using LLMs is before you use them though!
+
+Tips:
+ - Be sure to prompt the model with e.g. “You’re a phd student writing an academic paper about…”
+ - Provide a first draft of the text and ask for refinement. Ask for multiple options which you can choose from.
+ - Do not trust any factual statements you yourself haven’t provided. Do not trust any citations. While good at constructing convincing arguments, hard facts are often hallucinated. 
