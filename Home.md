@@ -8,6 +8,8 @@ The site has four main sections, but please feel free to add more as needed.
 
 # [Computing-and-Servers](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/CAL-Computing-and-Servers)
 
+# [Fellowships and Internships](https://github.com/climate-analytics-lab/CAL-Wiki/wiki/Fellowships-and-Internships)
+
 Useful links:
  - Paper [rota](https://docs.google.com/document/d/1HgsKsWHSXhj7wPbQS3dmnnlVBOvPuQoB0-_RQ05NL0s/edit?tab=t.0#heading=h.f5azcljyhvew)
  - Duncan's [zoom](https://ucsd.zoom.us/my/dwatsonparris?pwd=b29XRVJhNGtJbTZ3K0pmVXMwQjJOUT09)
