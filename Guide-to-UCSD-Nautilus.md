@@ -15,6 +15,25 @@ A quick (but maybe not optimal?) way to get started on nautilus. do these first.
 * [ML/Jupyter pod tutorial](https://ucsd-prp.gitlab.io/userdocs/development/jupyterhub/) 
 * [Very responsive IT support](https://element.nrp-nautilus.io/#/room/#general:matrix.nrp-nautilus.io)
 
+# Setup
+Step by step setup to get Nautilus to run **pods** and **jobs** for ML Jobs using Gitlab and Docker for easier control over the environment and faster setups.
+
+## Kubectl installation + setup
+1. `kubectl` is the official cmd-line tool to interact with kubernetes clusters  👉 [download](https://kubernetes.io/docs/tasks/tools/).
+2. Login to [Nautilus](https://portal.nrp-nautilus.io/) and get approved to a namespace.
+3. Get `config` by clicking **get config** on top right corner after logging in.
+4. Make the dir `./kube` at your PCs root and put the `config` file inside it.
+5. Test connection to Nautilus using `kubectl get pods -n your_namespace`
+
+## Gitlab + Docker setup
+1. Create a gitlab account on the Nautilus Gitlab installation $$\rightarrow$$ [🦊 Gitlab-Nrp](https://gitlab.nrp-nautilus.io/).
+    - Create a Project on gitlab-nrp
+2. Create Dockerhub account $$\rightarrow$$ [🐳 Dockerhub](https://hub.docker.com/).
+    - Take note of your `username` and `password`
+3. Create and push a `dockerfile` into your gitlab project
+
+
+
 ## Data Transfer
 We recommend using S3 to transfer data to Nautilus, see
    [Nautilus data transfer using S3](https://github.com/Rose-STL-Lab/Lab-Wiki/wiki/Data-transfer-using-s3-(Nautilus)) 
