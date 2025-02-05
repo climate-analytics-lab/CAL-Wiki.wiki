@@ -1,19 +1,15 @@
 # How to nautilus
 
 
-## Recommended Start
+## Quick Starts
 Instead of creating pod config and build image manually, let the Toolbox automate the creation of environment and batch running experiments for you.
 - Zihao's [Toolbox](https://github.com/Rose-STL-Lab/Zihao-s-Toolbox)
 
 - Peter's `image:gitlab-registry.nrp-nautilus.io/r2zheng/torch-tf` with useful development packages (e.g. PyTorch, Tensorflow, Numpy, etc)
- 
-## Official Tutorial
-A quick (but maybe not optimal?) way to get started on nautilus. do these first.
 
-* [Quick start](https://ucsd-prp.gitlab.io/userdocs/start/quickstart/)
-* [GPU pods](https://ucsd-prp.gitlab.io/userdocs/running/gpu-pods/)
-* [ML/Jupyter pod tutorial](https://ucsd-prp.gitlab.io/userdocs/development/jupyterhub/) 
-* [Very responsive IT support](https://element.nrp-nautilus.io/#/room/#general:matrix.nrp-nautilus.io)
+- Following official Nautilus Documentation - [Quick Start](https://ucsd-prp.gitlab.io/userdocs/start/quickstart/)
+ 
+
 
 # Setup
 Step by step setup to get Nautilus to run **pods** and **jobs** for ML Jobs using Gitlab and Docker for easier control over the environment and faster setups.
@@ -28,9 +24,10 @@ Step by step setup to get Nautilus to run **pods** and **jobs** for ML Jobs usin
 ## Gitlab + Docker setup
 1. Create a gitlab account on the Nautilus Gitlab installation $$\rightarrow$$ [🦊 Gitlab-Nrp](https://gitlab.nrp-nautilus.io/).
     - Create a Project on gitlab-nrp
+    - Take note of `username` and `password`
 2. Create Dockerhub account $$\rightarrow$$ [🐳 Dockerhub](https://hub.docker.com/).
     - Take note of your `username` and `password`
-3. Create and push a `dockerfile` into your gitlab project
+3. Create and push a `dockerfile` into your gitlab project [example dockerfile](https://github.com/climate-analytics-lab/CAL-Wiki/blob/main/Nautilus_example_files/dockerfile)
 4. Setup Environment Variables for Gitlab CI/CD
     - Go to <Your-Project> $\rightarrow$ ⚙️ Settings $\rightarrow$ 🖥️ CI/CD $\rightarrow$ 📖 Variables
     - Enter the variables following the table below
@@ -40,17 +37,101 @@ Step by step setup to get Nautilus to run **pods** and **jobs** for ML Jobs usin
 Variables/Key | Value | Desc
 -- | -- | --
 CI_REGISTRY | gitlab-registry.nrp-nautilus.io | Nautilus Gitlab registry
-CI_REGISTRY_IMAGE | gitlab-registry.nrp-nautilus.io/<gitlab-username>/<project-repo-name> | To be sure goto Project $\rightarrow$ Deploy $\rightarrow$ Container Registry
-CI_REGISTRY_PASSWORD | <gitlab-password> | Password for GitLab
-CI_REGISTRY_USER | jklim3 | Gitlab username
-DOCKERHUB_PASSWORD | <dockerhub-password> | Password for dockerhub
-DOCKERHUB_USERNAME | jackljk | dockerhub user
+CI_REGISTRY_IMAGE | gitlab-registry.nrp-nautilus.io/gitlab-username/project-repo-name | To be sure goto Project $\rightarrow$ Deploy $\rightarrow$ Container Registry
+CI_REGISTRY_PASSWORD | gitlab-password | Password for GitLab
+CI_REGISTRY_USER | gitlab-username | Gitlab username
+DOCKERHUB_PASSWORD | dockerhub-password | Password for dockerhub
+DOCKERHUB_USERNAME | dockerhub-username | dockerhub user
 
 5. Create and add + push a `.gitlab-ci.yml` to project
-    - Example
+    - [Example gitlab-ci file](https://github.com/climate-analytics-lab/CAL-Wiki/blob/main/Nautilus_example_files/.gitlab-ci.yml)
+    - Commit and push to gitlab
+
+A CI/CD process should've started, and once there pipeline shows passed, container is ready.
+[**More on Nautilus Documentation**](https://ucsd-prp.gitlab.io/userdocs/development/gitlab/)
+
+## Basics
+
+### Creating a pod
+If you have never used kubernetes and nautilus before, the [ml pod tutorial](https://pacificresearchplatform.org/userdocs/running/jupyter/) is a good way to start. Following through is a good way to learn basic commands and debugging techniques. Otherwise for the basics we have:
+
+1. Create a `Podcomp.yml` E.g - [Example Pod](https://github.com/climate-analytics-lab/CAL-Wiki/blob/main/Nautilus_example_files/Podcomp.yml)
+2. Navigate to directory with `Podcomp.yml`
+3. Run:
+```
+kubectl create -f Podcomp.yml
+```
+
+> Pods exist for 6 hours only, and will automatically shut down afterwards (you can't retrieve data from terminated pods). They are good for quick tasks and proof-of-concept runs. 
+
+### Useful Commands
+- `kubectl get po`  - List running pods
+- `kubectl describe po <pod-name>`  - To get more info on pod
+- `kubectl delete po <pod-name> --force` - Delete running pod
+- `kubectl exec -it <podname> -- /bin/bash` - Go into pod
+
+### Connect to Github
+Create a PAT from Github then run:
+
+```bash
+kubectl create secret generic <secret-name> --from-literal=user=<Github-Username> --from-literal=token=<PAT_TOKEN>
+
+```
+Can run `kubectl get secret` to verify. Allows you to use the `initContainer` below to clone your code into `/src` when initializing the pod/jobs
+```
+initContainers:
+  - name: clone-git-repo
+    image: alpine/git
+    env: # Environment variables
+      - name: GIT_USERNAME # GitHub username
+        valueFrom:
+          secretKeyRef:
+            name: <secret-name>
+            key: user
+      - name: GIT_PASSWORD # GitHub Access Token
+        valueFrom:
+          secretKeyRef:
+            name: <secret-name>
+            key: token
+    args:
+      - clone
+      - --verbose
+      - --single-branch
+      - --
+      - https://$(GIT_USERNAME):$(GIT_PASSWORD)@github.com/jackljk/climatebench-diffusion.git
+      - /src/code
+    volumeMounts:
+        - name: git-repo
+        mountPath: /src
+```
+
+## Storage
+
+### Persistent Storage Volumes (PVC)
+[Posix](https://pacificresearchplatform.org/userdocs/storage/ceph-posix/) is the easiest way to have persistent storage in nautilus. Having a `ReadWriteMany` volume is handy for saving data, code, and logs. 
+​
+My `pvc.yaml` looks like this:
+​
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: <NAME>
+spec:
+  storageClassName: rook-cephfs 
+  accessModes:
+  - ReadWriteMany
+  resources:
+    requests:
+      storage: 40Gi
+```
+> Other types of PVC storage [Linstor (RWO) fastest PVC good if only you are using](https://ucsd-prp.gitlab.io/userdocs/storage/linstor/), [Ceph - FS / RBD](https://ucsd-prp.gitlab.io/userdocs/storage/ceph/)
 
 
-## Data Transfer
+And then you can open a pod to move stuff in, and attach it to your job/pods. I found copying, moving, or deleting files in the volume to be quite slow, so I'd say do your processing before moving them into the volume. [More Info for moving](https://ucsd-prp.gitlab.io/userdocs/storage/move-data/)
+
+
+### Data Transfer
 We recommend using S3 to transfer data to Nautilus, see
    [Nautilus data transfer using S3](https://github.com/Rose-STL-Lab/Lab-Wiki/wiki/Data-transfer-using-s3-(Nautilus)) 
 
@@ -68,11 +149,7 @@ Use the [Dashboard](https://grafana.nrp-nautilus.io/d/dRG9q0Ymz/k8s-compute-reso
 * Support for nautilus is available through [rocketchat](https://element.nrp-nautilus.io/#/room/#general:matrix.nrp-nautilus.io)
 * [Dashboard](https://grafana.nrp-nautilus.io/d/dRG9q0Ymz/k8s-compute-resources-namespace-gpus?orgId=1&refresh=30s&var-namespace=spatiotemporal-decision-making) to monitor compute resources and memory use. **important!**
 ​
-## Pods and Jupyter Pods
-If you have never used kubernetes and nautilus before, the [ml pod tutorial](https://pacificresearchplatform.org/userdocs/running/jupyter/) is a good way to start. Following through is a good way to learn basic commands and debugging techniques.
-​
 
-Pods exist for 6 hours only, and will automatically shut down afterwards (you can't retrieve data from terminated pods). They are good for quick tasks and proof-of-concept runs. 
 ​
 ## Jobs
 ​
@@ -111,28 +188,9 @@ securityContext:
 ```
 ​
 remember to [monitor](https://pacificresearchplatform.org/userdocs/running/monitoring/) your resource usage. If your resource utilization is too low (1) there might be some problem with your code and (2) you won't be able to create new pods/jobs for a little while. 
-​
-## Persistent storage
-[Posix](https://pacificresearchplatform.org/userdocs/storage/ceph-posix/) is the easiest way to have persistent storage in nautilus. Having a `ReadWriteMany` volume is handy for saving data, code, and logs. 
-​
-My `pvc.yaml` looks like this:
-​
-```
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: <NAME>
-spec:
-  storageClassName: rook-cephfs 
-  accessModes:
-  - ReadWriteMany
-  resources:
-    requests:
-      storage: 40Gi
-```
-​
-And then you can open a pod (like in the documentation page) to move stuff in, and attach it to your job/pods. I found copying, moving, or deleting files in the volume to be quite slow, so I'd say do your processing before moving them into the volume. 
 
+## K9s
+K9s is a more tool to make interacting with kubernetes more visual, just [download](https://k9scli.io/topics/install/) and run `k9s` in the cmd-line
 
 
 ## SHM Pytorch Issue
@@ -153,3 +211,10 @@ spec:
 
 This approach, however, will cause the shared memory limit to half of the total RAM allotted.
 
+## Useful Links
+
+* [Quick start](https://ucsd-prp.gitlab.io/userdocs/start/quickstart/)
+* [GPU pods](https://ucsd-prp.gitlab.io/userdocs/running/gpu-pods/)
+* [Storage](https://ucsd-prp.gitlab.io/userdocs/storage/intro/)
+* [ML/Jupyter pod tutorial](https://ucsd-prp.gitlab.io/userdocs/development/jupyterhub/) 
+* [Very responsive IT support](https://element.nrp-nautilus.io/#/room/#general:matrix.nrp-nautilus.io)
