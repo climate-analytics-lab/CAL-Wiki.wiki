@@ -31,7 +31,23 @@ Step by step setup to get Nautilus to run **pods** and **jobs** for ML Jobs usin
 2. Create Dockerhub account $$\rightarrow$$ [🐳 Dockerhub](https://hub.docker.com/).
     - Take note of your `username` and `password`
 3. Create and push a `dockerfile` into your gitlab project
+4. Setup Environment Variables for Gitlab CI/CD
+    - Go to <Your-Project> $\rightarrow$ ⚙️ Settings $\rightarrow$ 🖥️ CI/CD $\rightarrow$ 📖 Variables
+    - Enter the variables following the table below
 
+
+
+Variables/Key | Value | Desc
+-- | -- | --
+CI_REGISTRY | gitlab-registry.nrp-nautilus.io | Nautilus Gitlab registry
+CI_REGISTRY_IMAGE | gitlab-registry.nrp-nautilus.io/<gitlab-username>/<project-repo-name> | To be sure goto Project $\rightarrow$ Deploy $\rightarrow$ Container Registry
+CI_REGISTRY_PASSWORD | <gitlab-password> | Password for GitLab
+CI_REGISTRY_USER | jklim3 | Gitlab username
+DOCKERHUB_PASSWORD | <dockerhub-password> | Password for dockerhub
+DOCKERHUB_USERNAME | jackljk | dockerhub user
+
+5. Create and add + push a `.gitlab-ci.yml` to project
+    - Example
 
 
 ## Data Transfer
