@@ -24,6 +24,22 @@ Address: 169.228.228.7
 
 Note, you need to be on a VPN to access this.
 
+## cal-gpu1: the lab GPU server
+
+cal-gpu1 is our own GPU server for JCM runs, machine learning and data analysis. It has six NVIDIA RTX PRO 6000 Blackwell GPUs (96 GB each), 128 CPU cores and 1.5 TB of memory. The lab's `/cal-data` storage is available on it.
+
+**Log in:** `ssh <UCSD username>@cal-gpu1.ucsd.edu`, from campus or over the UCSD VPN. The lab folders need you to be in the `ca-lab` group; ask Duncan if you aren't.
+
+**Key points**
+- **Nothing is backed up.** Push code to GitHub and copy results worth keeping to `/cal-data`.
+- **Choose your GPU.** Run `gpustat` to see what's free, then set `CUDA_VISIBLE_DEVICES`. Otherwise your job can take memory on all six.
+- **Put large output in `/scratch/ca-lab/$USER`.** Keep code and conda environments in your home folder, and avoid large files in `/tmp`, which uses the machine's memory.
+- **There's no queue.** Tell the lab before using more than two GPUs, or any GPU for more than a day.
+- **JCM users: stay on JAX 0.10 for now.** Newer versions give wrong results on these GPUs until [this fix](https://github.com/climate-analytics-lab/jax-gcm/pull/1294) is merged.
+- **Expect monthly updates,** with notice. Tell Duncan early if you have a long run going.
+
+The full guide, including setup steps, is on the machine: `/opt/ca-lab/README.md`.
+
 ## **DG-X** 
 
 ML machine at CSE that we share with Jingbo Shang’s Lab. There is no job scheduler: everyone logs in to the same machine and runs jobs directly, so please read [Sharing the GPUs](#sharing-the-gpus) before you start.
